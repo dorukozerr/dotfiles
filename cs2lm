@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+set -e
+
+PWD=$(pwd)
+
+clone_submodules_to_local_machine() {
+  local names=$(git config -f .gitmodules --get-regexp '^submodule\..*\.url$' | sed -e 's/^submodule\.//' -e 's/\.url .*//')
+
+  while IFS= read -r name; do
+    [ -z "$name" ] && continue
+
+    local path=$(git config -f .gitmodules --get "submodule.${name}.path")
+    local url=$(git config -f .gitmodules --get "submodule.${name}.url")
+    local branch=$(git config -f .gitmodules --get "submodule.${name}.branch")
+
+    if [ -n "$branch" ]; then
+      git clone --branch=$branch $url $HOME/$path &
+    else
+      git clone $url $HOME/$path &
+    fi
+
+  done <<< "$names"
+
+  wait
+
+  unset names
+}
+
+clone_submodules_to_local_machine

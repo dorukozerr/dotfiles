@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+restore_submodules_to_current_dir() {
+  if [[ -f "$(pwd)/.gitmodules" ]]; then
+    while read path_key path; do
+      local url_key=$(echo $path_key | sed 's/\.path$/.url/')
+      local url=$(git config -f .gitmodules --get "$url_key")
+
+      git submodule add -f "$url" "$path"
+
+      unset url_key
+      unset url
+    done <<< $(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
+  fi
+}
+
+restore_submodules_to_current_dir

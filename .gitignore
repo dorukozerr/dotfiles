@@ -1,14 +1,1 @@
 .DS_Store
-
-# runtime files apps drop into stowed (symlinked) config dirs
-vim/dot-config/vim/.netrwhist
-zsh/dot-config/zsh/.zsh_history
-zsh/dot-config/zsh/.zcompdump*
-zsh/dot-config/zsh/.zcompcache*
-zsh/dot-config/zsh/.zsh_sessions
-
-vim/dot-config/vim/pack/plugins/start/**/doc/tags
-zsh/dot-config/zsh/.chpwd-recent-dirs
-
-
-htop/dot-config/htop/htop_history
