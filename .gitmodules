@@ -1,9 +1,6 @@
 [submodule ".config/vim/pack/plugins/start/FastFold"]
 	path = .config/vim/pack/plugins/start/FastFold
 	url = git@github.com:Konfekt/FastFold.git
-[submodule ".config/vim/pack/plugins/start/killersheep"]
-	path = .config/vim/pack/plugins/start/killersheep
-	url = git@github.com:vim/killersheep.git
 [submodule ".config/vim/pack/plugins/start/kisuke.vim"]
 	path = .config/vim/pack/plugins/start/kisuke.vim
 	url = git@github.com:dorukozerr/kisuke.vim.git

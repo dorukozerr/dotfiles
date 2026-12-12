@@ -7,22 +7,22 @@ sync_dotfiles() {
 sync_to_repo() {
     while IFS= read -r src; do
       local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --progress $src ".config/$dest"
+      rsync --delete --dirs --progress $src ".config/$dest"
     done <<<$(fd -C $HOME/.config/vim --ignore-contain=.git --absolute-path)
 
     while IFS= read -r src; do
       local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --progress $src ".config/$dest"
+      rsync --delete --dirs --progress $src ".config/$dest"
     done <<<$(fd -C $HOME/.config/tmux --ignore-contain=.git --hidden --absolute-path)
 
     while IFS= read -r src; do
       local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --progress $src ".config/$dest"
+      rsync --delete --dirs --progress $src ".config/$dest"
     done <<<$(fd -C $HOME/.config/zsh --ignore-contain=.git --exclude '*.zcomp*' --exclude '*.chpwd*' --exclude '*.zsh_sessions*/' --hidden --absolute-path)
 
-    rsync --recursive -C $HOME/.config/wezterm .config
-    rsync --recursive -C $HOME/.config/git .config
-    rsync --recursive -C $HOME/.config/fd .config
+    rsync --delete --progress --recursive -C $HOME/.config/wezterm .config
+    rsync --delete --progress --recursive -C $HOME/.config/git .config
+    rsync --delete --progress --recursive -C $HOME/.config/fd .config
 }
 
 [[ $1 != 'local' && $1 != 'repo' ]] && {
