@@ -11,6 +11,7 @@ path=(
   $HOMEBREW_PREFIX/opt/make/libexec/gnubin
   $CARGO_HOME/bin
   $HOME/.local/bin
+  $HOME/.local/share/bin
   $path
 )
 
