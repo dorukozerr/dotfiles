@@ -1,0 +1,38 @@
+vim9script
+
+set runtimepath+=/opt/homebrew/opt/fzf
+
+set encoding=utf-8
+scriptencoding utf-8
+filetype plugin indent on
+syntax enable
+
+packadd! lsp
+# packadd! coc.nvim
+packadd! matchit
+packadd! netrw
+packadd! cfilter
+packadd! justify
+packadd! comment
+packadd! helptoc
+
+set termguicolors
+set updatetime=300
+set backspace=indent,eol,start
+set fillchars=eob:\ ,vert:\|
+set hlsearch incsearch
+set number relativenumber
+set wrap
+set expandtab
+set tabstop=2
+set softtabstop=2
+set shiftwidth=2
+set noswapfile
+set clipboard=unnamedplus
+# set pumheight=15
+
+augroup qf_jump
+  autocmd!
+  autocmd FileType qf nnoremap <buffer> <silent> <CR> :.cc<CR>
+  autocmd FileType qf nnoremap <buffer> <silent> q :cclose<CR>
+augroup END

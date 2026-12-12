@@ -1,0 +1,14 @@
+# projects related
+node_modules
+.git
+
+# $HOME folders
+Applications
+Desktop
+Documents
+Downloads
+Library
+Movies
+Music
+Pictures
+Public
