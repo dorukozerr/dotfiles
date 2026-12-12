@@ -28,8 +28,9 @@ nnoremap <Leader>ga :G add .<CR>
 nnoremap <Leader>gc :vertical G commit<CR>
 nnoremap <Leader>gp :G push<CR>
 nnoremap <Leader>gd :vertical G diff<CR>
+
 # open netrw
-nnoremap <Leader>t :Explore %:p:h<CR>
+nnoremap <Leader>t :Explore<CR>
 
 # kisuke
 # nnoremap <Leader>ko  :KisukeOpen<CR>
@@ -42,20 +43,6 @@ nnoremap <Leader>t :Explore %:p:h<CR>
 # nnoremap <Leader>krp :KisukeRestart<CR>
 # nnoremap <Leader>kns :KisukeNextSession<CR>
 # nnoremap <Leader>kps :KisukePreviousSession<CR>
-
-# # lsp
-nnoremap gd <Cmd>LspGotoDefinition<CR>
-nnoremap <C-W>gd <Cmd>vert LspGotoDefinition<CR>
-nnoremap gy <Cmd>LspGotoTypeDef<CR>
-nnoremap gi <Cmd>LspGotoImpl<CR>
-nnoremap gr <Cmd>LspShowReferences<CR>
-nnoremap [g <Cmd>LspDiagPrev<CR>
-nnoremap ]g <Cmd>LspDiagNext<CR>
-nnoremap K <Cmd>LspHover<CR>
-nnoremap <leader>rns <Cmd>LspRename<CR>
-nnoremap <leader>a  <Cmd>LspCodeAction<CR>
-xnoremap <leader>a  <Cmd>LspCodeAction<CR>
-nnoremap <leader>qf <Cmd>LspAutoFix<CR>
 
 # thank you AI
 execute "set <M-s>=\<Esc>s"
@@ -125,7 +112,7 @@ xmap ac  <Plug>(comment-text-object-outer)
 command! -nargs=1 Lorem fns.GenerateLoremIpsum(<args>)
 command! -nargs=+ -bang -complete=shellcmd Scratch fns.Scratch(<q-args>) 
 
-# fzf
+  # fzf
 nnoremap <Leader>p :Files<CR>
 nnoremap <Leader>f :RG<CR>
 nnoremap <Leader>bb :Buffers<CR>

@@ -48,10 +48,10 @@ def GetGitStats(force = false): string
   return printf('  +%d -%d 󱁻 %d', additions, deletions, files)
 enddef
 
-augroup GitStatsUpdate
-  autocmd!
-  autocmd BufWritePost * UpdateStats(true)
-  autocmd VimEnter * UpdateStats()
-  autocmd BufEnter * UpdateStats()
-  autocmd BufLeave * UpdateStats()
-augroup END
+aug _git_stats_update
+  au!
+  au BufWritePost * UpdateStats(true)
+  au VimEnter * UpdateStats()
+  au BufEnter * UpdateStats()
+  au BufLeave * UpdateStats()
+aug END

@@ -1,5 +1,5 @@
 vim9script
-
+ 
 export def GenerateLoremIpsum(count: number)
   const lorem_words = ['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur',
     'adipiscing', 'elit', 'sed', 'do', 'eiusmod', 'tempor', 'incididunt',

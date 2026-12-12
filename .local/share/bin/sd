@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
+# sync dotfiles
+# even AI wont write while <<< fd stuff just to copy 2 file or more
 
 DOTFILES_REPO_PATH="$HOME/Repositories/gh/dotfiles"
 
 sync_to_repo() {
     while IFS= read -r src; do
-      local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$dest"
-      unset dest
-    done <<<$(fd -C $HOME/.config/vim --ignore-contain=.git --absolute-path)
+      rsync -ac --progress --exclude='.git' --exclude='pack' "$HOME/.config/vim/" "$DOTFILES_REPO_PATH/.config/vim/"
+    done <<<$(fd -C $HOME/.config/vim --ignore-contain=.git --exclude 'pack' --exclude '*.netrwhist' --absolute-path)
 
     while IFS= read -r src; do
-      local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$dest"
-      unset dest
+      local _dest=$(echo "$src" | sed 's|.*\.config/||')
+      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$_dest"
+      unset _dest
     done <<<$(fd -C $HOME/.config/tmux --ignore-contain=.git --hidden --absolute-path)
 
     while IFS= read -r src; do
-      local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$dest"
-      unset dest
+      local _dest=$(echo "$src" | sed 's|.*\.config/||')
+      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$_dest"
+      unset _dest
     done <<<$(fd -C $HOME/.config/zsh --ignore-contain=.git --exclude '*.zcomp*' --exclude '*.chpwd*' --exclude '*.zsh_sessions*/' --hidden --absolute-path)
 
     rsync --delete --progress --recursive -C $HOME/.config/wezterm "$DOTFILES_REPO_PATH/.config"

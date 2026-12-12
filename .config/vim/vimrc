@@ -7,8 +7,8 @@ scriptencoding utf-8
 filetype plugin indent on
 syntax enable
 
-packadd! lsp
 # packadd! coc.nvim
+packadd! lsp
 packadd! matchit
 packadd! netrw
 packadd! cfilter
@@ -24,12 +24,11 @@ set hlsearch incsearch
 set number relativenumber
 set wrap
 set expandtab
-set tabstop=2
-set softtabstop=2
+set tabstop=2 
+set softtabstop=2 
 set shiftwidth=2
 set noswapfile
 set clipboard=unnamedplus
-# set pumheight=15
 
 augroup qf_jump
   autocmd!

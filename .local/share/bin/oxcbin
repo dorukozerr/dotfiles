@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+_oxcprg=$1
+_returnflg=$2
+
+[[ $_oxcprg != oxfmt && $_oxcprg != oxlint ]] && {
+  echo "example usage:"
+  echo "  oxcbin oxfmt <_returnflg>"
+  echo "  oxcbin oxlint <_returnflg>"
+  exit 1
+}
+
+[[ $_returnflg != binp && $_returnflg != args ]] && {
+  echo "example usage:"
+  echo "  oxcbin <_oxcprg> binp"
+  echo "  oxcbin <_oxcprg> args"
+  exit 1
+}
+
+oxcbin() {
+  local _vp="$PWD/node_modules/vite-plus/bin/vp"
+
+  if [[ -f "$_vp" ]]; then
+    if [[ $_returnflg == "binp" ]]; then
+      echo "$_vp"
+    else
+      echo "${_oxcprg#ox} --lsp"
+    fi
+  else
+    if [[ $_returnflg == "binp" ]]; then
+      echo "$_oxcprg"
+    else
+      echo "--lsp"
+    fi
+  fi
+}
+
+oxcbin
+
+unset _oxcprg
+unset _returnflg
