@@ -1,28 +1,35 @@
 #!/usr/bin/env bash
 
-sync_dotfiles() {
-  echo $1
-}
+DOTFILES_REPO_PATH="$HOME/Repositories/gh/dotfiles"
 
 sync_to_repo() {
     while IFS= read -r src; do
       local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --delete --dirs --progress $src ".config/$dest"
+      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$dest"
+      unset dest
     done <<<$(fd -C $HOME/.config/vim --ignore-contain=.git --absolute-path)
 
     while IFS= read -r src; do
       local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --delete --dirs --progress $src ".config/$dest"
+      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$dest"
+      unset dest
     done <<<$(fd -C $HOME/.config/tmux --ignore-contain=.git --hidden --absolute-path)
 
     while IFS= read -r src; do
       local dest=$(echo "$src" | sed 's|.*\.config/||')
-      rsync --delete --dirs --progress $src ".config/$dest"
+      rsync --delete --dirs --progress $src "$DOTFILES_REPO_PATH.config/$dest"
+      unset dest
     done <<<$(fd -C $HOME/.config/zsh --ignore-contain=.git --exclude '*.zcomp*' --exclude '*.chpwd*' --exclude '*.zsh_sessions*/' --hidden --absolute-path)
 
-    rsync --delete --progress --recursive -C $HOME/.config/wezterm .config
-    rsync --delete --progress --recursive -C $HOME/.config/git .config
-    rsync --delete --progress --recursive -C $HOME/.config/fd .config
+    rsync --delete --progress --recursive -C $HOME/.config/wezterm "$DOTFILES_REPO_PATH/.config"
+    rsync --delete --progress --recursive -C $HOME/.config/git  "$DOTFILES_REPO_PATH/.config"
+    rsync --delete --progress --recursive -C $HOME/.config/fd  "$DOTFILES_REPO_PATH/.config"
+
+    rsync --delete --progress --recursive -C $HOME/.local/share/bin "$DOTFILES_REPO_PATH/.local/share"
+}
+
+sync_to_local() {
+  echo "TODO: to local"
 }
 
 [[ $1 != 'local' && $1 != 'repo' ]] && {
@@ -31,5 +38,5 @@ sync_to_repo() {
   echo " sd repo"
 } || {
   [[ $1 == 'repo' ]] && sync_to_repo
-  [[ $1 == 'local' ]] && echo "$1 sync to local"
+  [[ $1 == 'local' ]] && sync_to_local
 }
