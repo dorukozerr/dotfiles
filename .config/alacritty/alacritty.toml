@@ -1,0 +1,38 @@
+[general]
+live_config_reload = true
+import = ["./Black Metal (Venom).toml"]
+
+[window]
+decorations = "none"
+startup_mode = "Maximized"
+opacity = 0.92
+dynamic_title = true
+
+[scrolling]
+history = 10000
+
+[font]
+size = 18.0
+normal = { family = "Cascadia Code NF" }
+
+[font.offset]
+y = 3
+
+[keyboard]
+bindings = [
+  # WezTerm CMD+... shortcuts mapped to Linux-friendly Ctrl+Shift/Ctrl/F11.
+  { key = "V", mods = "Control|Shift", action = "Paste" },
+  { key = "C", mods = "Control|Shift", action = "Copy" },
+  { key = "=", mods = "Control", action = "IncreaseFontSize" },
+  { key = "-", mods = "Control", action = "DecreaseFontSize" },
+  { key = "0", mods = "Control", action = "ResetFontSize" },
+  { key = "F11", action = "ToggleFullscreen" },
+  { key = "Q", mods = "Control|Shift", action = "Quit" },
+
+  # Shift+Enter -> ESC CR
+  { key = "Enter", mods = "Shift", chars = "\u001b\r" },
+
+  # Ctrl+Space -> NUL, Alt+Space -> ESC SPACE
+  { key = "Space", mods = "Control", chars = "\u0000" },
+  { key = "Space", mods = "Alt", chars = "\u001b " },
+]
