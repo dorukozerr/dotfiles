@@ -5,8 +5,6 @@ import autoload 'fns.vim'  as fns
 # reset leader key
 g:mapleader = "\<Space>"
 
-set ttimeout
-set ttimeoutlen=10
 # gotta develop that muscle memory, one way or another Note after months of
 # enabling this mappings, it was the best decision in my life, no joke
 noremap <up>    :echoerr "Senpai, use k instead"<CR>
@@ -118,5 +116,10 @@ nnoremap <Leader>f :RG<CR>
 nnoremap <Leader>bb :Buffers<CR>
 nnoremap <Leader>gl :Commits<CR>
 inoremap <expr> <c-x><c-f> fzf#vim#complete#path('rg --files')
-nnoremap <Leader>gpa :GitStage<CR>
 nnoremap <Leader>c :Commands<CR>
+
+augroup qf_jump
+  autocmd!
+  autocmd FileType qf nnoremap <buffer> <silent> <CR> :.cc<CR>
+  autocmd FileType qf nnoremap <buffer> <silent> q :cclose<CR>
+augroup END

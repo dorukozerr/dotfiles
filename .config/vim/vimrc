@@ -1,7 +1,7 @@
 vim9script
 
 set runtimepath+=/opt/homebrew/opt/fzf
-
+          
 set encoding=utf-8
 scriptencoding utf-8
 filetype plugin indent on
@@ -16,11 +16,14 @@ packadd! justify
 packadd! comment
 packadd! helptoc
 
-set termguicolors
+set ttimeout
+set ttimeoutlen=10
 set updatetime=300
+set termguicolors
 set backspace=indent,eol,start
 set fillchars=eob:\ ,vert:\|
 set hlsearch incsearch
+set wildmenu
 set number relativenumber
 set wrap
 set expandtab
@@ -29,9 +32,5 @@ set softtabstop=2
 set shiftwidth=2
 set noswapfile
 set clipboard=unnamedplus
-
-augroup qf_jump
-  autocmd!
-  autocmd FileType qf nnoremap <buffer> <silent> <CR> :.cc<CR>
-  autocmd FileType qf nnoremap <buffer> <silent> q :cclose<CR>
-augroup END
+set autoindent
+set autoread

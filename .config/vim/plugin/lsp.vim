@@ -49,6 +49,7 @@ def OxcReload(fname: string)
     item.server.sendNotification('workspace/didChangeWatchedFiles', params)
   endfor
 enddef
+
 def LspSetup()
   g:LspOptionsSet({
     autoComplete: true,
@@ -74,15 +75,31 @@ def LspSetup()
 
   g:LspAddServer([
     {
-      name: 'vimls-go',
+      name: 'vimls',
       filetype: ['vim'],
-      path: 'vimls',
       initializationOptions: {
         runtimepath: globpath(&runtimepath, '', 0, 1)->filter((_, p) => p !~# '/pack/plugins/start/' || p =~# '/lsp/\?$'),
         vimVersion: printf('%d.%d.%04d', v:versionlong / 1000000, (v:versionlong % 1000000) / 10000, v:versionlong % 10000),
       },
+      path: 'vimls',
+      args: [],
       processDiagHandler: (diags: list<dict<any>>) => TagDiags('vimls', diags),
     },
+    # F!!! my life
+    # {
+    #   name: 'roslyn',
+    #   path: 'roslyn-language-server',
+    #   args: [
+    #     '--stdio', 
+    #     '--autoLoadProjects', 
+    #     '--telemetryLevel', 'off',
+    #     '--logLevel', 'None'
+    #   ],
+    #   debug: true,
+    #   filetype: ['csharp', 'cs', 'razor', 'cshtml'],
+    #   rootSearch: ['*.sln', '*.slnx', '*.csproj'],
+    #   processDiagHandler: (diags: list<dict<any>>) => TagDiags('roslyn', diags),
+    # },
     {
       name: 'tsrs',
       filetype: ['javascript', 'typescript', 'javascriptreact', 'typescriptreact'],
@@ -107,12 +124,10 @@ def LspSetup()
       processDiagHandler: (diags: list<dict<any>>) => TagDiags('tsrs', diags),
     },
     {
-      name: 'tailwindcss',
-      filetype: ['javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'html', 'css'],
-      path: 'tailwindcss-language-server',
-      args: ['--stdio'],
-      features: {    completion: true,
-      },
+      name: 'tombi',
+      filetype: ['toml'],
+      path: 'tombi',
+      args: ['lsp'],
     },
     {
       name: 'bash-ls',
@@ -122,9 +137,9 @@ def LspSetup()
       initializationOptions: { provideFormatter: true }
     },
     {
-      name: 'vscode-json-server',
-      filetype: ['json', 'jsonc'],
-      path: 'vscode-json-language-server',
+      name: 'vscode-css-server',
+      filetype: ['css'],
+      path: 'vscode-css-language-server',
       args: ['--stdio'],
       initializationOptions: { provideFormatter: false }
     },
@@ -176,8 +191,9 @@ aug _lsp_aus
   au BufWritePre,FileWritePre *.js    LspFormat
   au BufWritePre,FileWritePre *.css   LspFormat
   au BufWritePre,FileWritePre *.html  LspFormat
+  au BufWritePre,FileWritePre *.md    LspFormat
   au BufWritePre,FileWritePre *.mdx   LspFormat
   au BufWritePre,FileWritePre *.yaml  LspFormat
+  au BufWritePre,FileWritePre *.toml  LspFormat
   au BufWritePost vite.config.ts OxcReload(expand('<afile>'))
 aug END
-
